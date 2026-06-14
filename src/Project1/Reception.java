@@ -3,7 +3,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 public class Reception extends JFrame  implements ActionListener{
-    JButton newcustomer, rooms,department,logout,update,roomstatus;
+    JButton newcustomer, rooms,department,logout,update,roomstatus,allemployee,managerInfo,customer, pickup,roomsearch;
     Reception(){
         setBounds(350,200,800,570);
         getContentPane().setBackground(Color.WHITE);
@@ -27,20 +27,23 @@ public class Reception extends JFrame  implements ActionListener{
         department.setForeground(Color.WHITE);
          department.addActionListener(this);
         add(department);
-        JButton allemployee=new JButton("All Employee");
+        allemployee=new JButton("All Employee");
         allemployee.setBounds(10,150,200,30);
         allemployee.setBackground(Color.BLACK);
         allemployee.setForeground(Color.WHITE);
+        allemployee.addActionListener(this);
         add(allemployee);
-        JButton customer=new JButton("Customer Info");
+       customer=new JButton("Customer Info");
         customer.setBounds(10,190,200,30);
         customer.setBackground(Color.BLACK);
         customer.setForeground(Color.WHITE);
+        customer.addActionListener(this);
         add(customer);
-        JButton managerInfo=new JButton("Manage Info");
+       managerInfo=new JButton("Manage Info");
         managerInfo.setBounds(10,230,200,30);
         managerInfo.setBackground(Color.BLACK);
         managerInfo.setForeground(Color.WHITE);
+        managerInfo.addActionListener(this);
         add(managerInfo);
         JButton checkout=new JButton("Check Out");
         checkout.setBounds(10,270,200,30);
@@ -59,15 +62,17 @@ public class Reception extends JFrame  implements ActionListener{
         roomstatus.setForeground(Color.WHITE);
         roomstatus.addActionListener(this);
         add(roomstatus);
-        JButton pickup=new JButton("Pickup");
+       pickup=new JButton("Pickup");
         pickup.setBounds(10,390,200,30);
         pickup.setBackground(Color.BLACK);
         pickup.setForeground(Color.WHITE);
+         pickup.addActionListener(this);
         add(pickup);
-        JButton roomsearch=new JButton("Room Search");
+         roomsearch=new JButton("Room Search");
         roomsearch.setBounds(10,430,200,30);
         roomsearch.setBackground(Color.BLACK);
         roomsearch.setForeground(Color.WHITE);
+        roomsearch.addActionListener(this);
         add(roomsearch);
        logout=new JButton("Log Out");
         logout.setBounds(10,470,200,30);
@@ -108,6 +113,25 @@ public class Reception extends JFrame  implements ActionListener{
             setVisible(false);
             new UpdateRoom();
         }
-         
+        else if(e.getSource()== allemployee){
+            setVisible(false);
+             new Employee();
+        }
+         else if(e.getSource()== managerInfo){
+            setVisible(false);
+             new ManagerInfo();
+        }
+          else if(e.getSource()== customer){
+            setVisible(false);
+             new CustomerInfo();
+        }
+          else if(e.getSource()== pickup){
+            setVisible(false);
+             new  PickUp();
+        }
+        else if(e.getSource()== roomsearch){
+            setVisible(false);
+             new  SearchRoom();
+        }
     }
 }
